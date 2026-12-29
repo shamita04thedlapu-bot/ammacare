@@ -1,6 +1,7 @@
 import json
 import sqlite3
 from datetime import datetime, timezone
+from pathlib import Path
 
 from .config import DATABASE_PATH
 
@@ -21,7 +22,9 @@ def now_iso():
 
 
 def connect():
-    connection = sqlite3.connect(DATABASE_PATH, timeout=10, check_same_thread=False)
+    db_path = Path(DATABASE_PATH)
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(str(db_path), timeout=10, check_same_thread=False)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
     return connection

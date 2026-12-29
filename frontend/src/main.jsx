@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Activity, ArrowDown, ArrowUpRight, AudioLines, Bell, Check, ChevronDown, CircleAlert, Clock3, Headphones, HeartHandshake, Mic, Phone, Search, ShieldCheck, Siren, X } from 'lucide-react';
 import './styles.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+const API = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').trim().replace(/\/+$/, '');
 const request = async (path, options = {}) => {
   const response = await fetch(`${API}${path}`, { headers: { 'Content-Type': 'application/json', ...options.headers }, ...options });
   if (!response.ok) throw new Error((await response.json().catch(() => ({}))).detail || 'Request failed');
@@ -53,7 +53,7 @@ function App() {
     try {
       const [people, openAlerts, health] = await Promise.all([request('/api/women'), request('/api/alerts'), request('/api/health')]);
       setWomen(people); setAlerts(openAlerts); setMock(health.mock); setError('');
-    } catch { setError('Backend not connected — start the API on port 8000 to load the demo roster.'); }
+    } catch { setError('Backend not reachable — check the API server or wait ~30 seconds if the free backend is waking up, then tap Retry.'); }
     finally { setLoading(false); if (manual) setRefreshing(false); }
   }, []);
   useEffect(() => { refresh(); }, [refresh]);

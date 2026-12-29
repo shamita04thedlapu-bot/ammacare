@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from .alerts import create_alert, hub, publish_alert
-from .config import MOCK, SARVAM_API_KEY, SARVAM_STT_MODEL, SARVAM_TTS_MODEL, SARVAM_TTS_SPEAKER
+from .config import CORS_ORIGINS, CORS_ORIGIN_REGEX, MOCK, SARVAM_API_KEY, SARVAM_STT_MODEL, SARVAM_TTS_MODEL, SARVAM_TTS_SPEAKER
 from .db import connect, init_db, json_field, now_iso, reset_demo_db
 from .questions import QUESTIONS
 from .rules import DANGER_SIGNS, classify_risk
@@ -39,8 +39,8 @@ async def lifespan(_app):
 app = FastAPI(title="AmmaCare", description="Demo follow-up workflow; not a diagnostic tool.", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1):517\d+",
+    allow_origins=CORS_ORIGINS,
+    allow_origin_regex=CORS_ORIGIN_REGEX or None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
